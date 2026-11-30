@@ -1,5 +1,7 @@
 # ChessConceptDiscovery
 
+[![CI](https://github.com/jaycewalzer1/ChessConceptDiscovery/actions/workflows/ci.yml/badge.svg)](https://github.com/jaycewalzer1/ChessConceptDiscovery/actions/workflows/ci.yml)
+
 **Research question.** At a fixed search budget, does explicitly exploring candidate
 moves with *different chess features* help a small AlphaZero-style agent recover
 correct moves that its own initial policy ranks low?
