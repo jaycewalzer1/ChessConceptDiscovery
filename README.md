@@ -1,5 +1,16 @@
 # ChessConceptDiscovery
 
+**Can an AlphaZero-style chess agent find good moves its own policy would never pick, just by searching
+*differently*?** A small, pre-registered experiment on 200 held-out forced mates, graded by an exact
+mate verifier. No Stockfish, no engine API, no language model. Runs end to end on a laptop CPU in about 75 minutes.
+
+![Same position, two search strategies](docs/hero.png)
+
+**Result in one line:** feature-diverse search beat standard PUCT at every budget (+3.5 pp at the primary
+budget, +6.5 pp at 3072 simulations), but the primary interval still contains zero, so by the
+pre-registered rule it is **inconclusive**. Full numbers, the one significant secondary result, and why it
+might still be chance, are below.
+
 [![CI](https://github.com/jaycewalzer1/ChessConceptDiscovery/actions/workflows/ci.yml/badge.svg)](https://github.com/jaycewalzer1/ChessConceptDiscovery/actions/workflows/ci.yml)
 
 **Research question.** At a fixed search budget, does explicitly exploring candidate
@@ -33,6 +44,8 @@ checkpoint is used by all four conditions.
 | Quality-only | 27.5% | 29.0% | 37.0% |
 | Random | 19.5% | 29.0% | 35.2% |
 | **Feature-diverse** | **26.5%** | **32.5%** | **41.5%** |
+
+![Success vs search budget](docs/success_vs_budget.png)
 
 **Primary endpoint — inconclusive.** At the primary budget, feature-diverse allocation
 beat standard PUCT by **+3.5 percentage points (95% CI −1.5 to +8.8)**, paired over 200
